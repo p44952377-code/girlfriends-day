@@ -1,0 +1,580 @@
+/* =====================================
+            GLOBAL
+===================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:linear-gradient(180deg,#fff6fa,#ffeef7);
+
+    overflow-x:hidden;
+
+    color:#444;
+
+}
+
+/* =====================================
+        FLOATING HEARTS
+===================================== */
+
+.floating-hearts{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+    z-index:-1;
+
+}
+
+.floating-hearts span{
+
+    position:absolute;
+
+    bottom:-80px;
+
+    font-size:22px;
+
+    color:#ff7ba7;
+
+    opacity:.4;
+
+    animation:heartFloat linear infinite;
+
+}
+
+.floating-hearts span:nth-child(1){left:4%;animation-duration:10s;}
+.floating-hearts span:nth-child(2){left:12%;animation-duration:12s;}
+.floating-hearts span:nth-child(3){left:20%;animation-duration:9s;}
+.floating-hearts span:nth-child(4){left:28%;animation-duration:14s;}
+.floating-hearts span:nth-child(5){left:36%;animation-duration:11s;}
+.floating-hearts span:nth-child(6){left:44%;animation-duration:13s;}
+.floating-hearts span:nth-child(7){left:55%;animation-duration:10s;}
+.floating-hearts span:nth-child(8){left:65%;animation-duration:12s;}
+.floating-hearts span:nth-child(9){left:75%;animation-duration:11s;}
+.floating-hearts span:nth-child(10){left:85%;animation-duration:14s;}
+.floating-hearts span:nth-child(11){left:93%;animation-duration:10s;}
+.floating-hearts span:nth-child(12){left:50%;animation-duration:16s;}
+
+@keyframes heartFloat{
+
+    from{
+
+        transform:translateY(0) rotate(0deg);
+
+    }
+
+    to{
+
+        transform:translateY(-120vh) rotate(360deg);
+
+        opacity:0;
+
+    }
+
+}
+
+/* =====================================
+            GALLERY
+===================================== */
+
+.gallery{
+
+    width:100%;
+
+    min-height:100vh;
+
+    padding:70px 8%;
+
+    text-align:center;
+
+}
+
+.gallery h2{
+
+    font-size:3rem;
+
+    color:#ff4f8b;
+
+    margin-bottom:15px;
+
+}
+
+.gallery p{
+
+    max-width:700px;
+
+    margin:auto;
+
+    margin-bottom:60px;
+
+    line-height:1.8;
+
+    color:#666;
+
+}
+
+/* =====================================
+        CAMERA SECTION
+===================================== */
+
+.camera-section{
+
+    position:relative;
+
+    width:100%;
+
+    height:700px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:flex-start;
+
+    overflow:hidden;
+
+}
+
+/* =====================================
+            CAMERA
+===================================== */
+
+#camera{
+
+    width:220px;
+
+    cursor:pointer;
+
+    user-select:none;
+
+    transition:.25s;
+
+    z-index:100;
+
+    animation:cameraFloat 3s ease-in-out infinite;
+
+}
+
+#camera:hover{
+
+    transform:scale(1.05);
+
+}
+
+#camera:active{
+
+    transform:scale(.95);
+
+}
+
+@keyframes cameraFloat{
+
+    0%{
+
+        transform:translateY(0px);
+
+    }
+
+    50%{
+
+        transform:translateY(-10px);
+
+    }
+
+    100%{
+
+        transform:translateY(0px);
+
+    }
+
+}
+
+/* =====================================
+            FLASH
+===================================== */
+
+#flash{
+
+    position:absolute;
+
+    top:35px;
+
+    width:220px;
+
+    height:220px;
+
+    border-radius:50%;
+
+    background:white;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    z-index:150;
+
+}
+
+.flash{
+
+    animation:flash .35s ease;
+
+}
+
+@keyframes flash{
+
+    0%{
+
+        opacity:0;
+
+        transform:scale(.3);
+
+    }
+
+    40%{
+
+        opacity:1;
+
+        transform:scale(1.4);
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:scale(2);
+
+    }
+
+}
+
+/* =====================================
+        MEMORY WALL
+===================================== */
+
+#memoryWall{
+
+    position:absolute;
+
+    inset:0;
+
+}
+/* =====================================
+        POLAROID PHOTOS
+===================================== */
+
+.polaroid{
+
+    position:absolute;
+
+    width:180px;
+
+    background:#fff;
+
+    padding:10px 10px 35px;
+
+    border-radius:8px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+
+    animation:printPhoto 1s ease forwards;
+
+    opacity:0;
+
+    transform-origin:center;
+
+}
+
+.polaroid img{
+
+    width:100%;
+
+    height:180px;
+
+    object-fit:cover;
+
+    border-radius:5px;
+
+}
+
+
+
+/* =====================================
+        PRINT ANIMATION
+===================================== */
+
+@keyframes printPhoto{
+
+    0%{
+
+        opacity:0;
+
+        transform:
+        translateY(-120px)
+        scale(.3);
+
+    }
+
+    70%{
+
+        opacity:1;
+
+        transform:
+        translateY(10px)
+        scale(1.05);
+
+    }
+
+    100%{
+
+        opacity:1;
+
+    }
+
+}
+
+/* =====================================
+        HEART BURST
+===================================== */
+
+.heartBurst{
+
+    position:absolute;
+
+    color:#ff4f8b;
+
+    pointer-events:none;
+
+    font-size:20px;
+
+    animation:heartBurst 2s ease forwards;
+
+    z-index:500;
+
+}
+
+@keyframes heartBurst{
+
+    0%{
+
+        opacity:1;
+
+        transform:translateY(0) scale(1);
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:
+        translateY(-220px)
+        scale(.3);
+
+    }
+
+}
+
+/* =====================================
+        FINAL MESSAGE
+===================================== */
+
+#finalMessage{
+
+    display:none;
+
+    margin-top:70px;
+
+    animation:fadeUp 1s ease;
+
+}
+
+#finalMessage.show{
+
+    display:block;
+
+}
+
+#finalMessage h2{
+
+    font-size:2.8rem;
+
+    color:#ff4f8b;
+
+    margin-bottom:20px;
+
+}
+
+#finalMessage p{
+
+    font-size:1.2rem;
+
+    line-height:1.8;
+
+    color:#555;
+
+}
+
+#finalMessage h3{
+
+    margin-top:25px;
+
+    color:#ff4f8b;
+
+    font-size:2rem;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* =====================================
+        NEXT BUTTON
+===================================== */
+
+#nextBtn{
+
+    display:none;
+
+    margin:70px auto;
+
+    padding:16px 36px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:#ff4f8b;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:1rem;
+
+    transition:.3s;
+
+}
+
+#nextBtn.show{
+
+    display:block;
+
+    animation:fadeUp .8s ease;
+
+}
+
+#nextBtn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 12px 25px rgba(255,79,139,.35);
+
+}
+
+/* =====================================
+        RESPONSIVE
+===================================== */
+
+@media(max-width:768px){
+
+    .gallery{
+
+        padding:60px 20px;
+
+    }
+
+    .gallery h2{
+
+        font-size:2.2rem;
+
+    }
+
+    .camera-section{
+
+        height:600px;
+
+    }
+
+    #camera{
+
+        width:160px;
+
+    }
+
+    #flash{
+
+        width:160px;
+
+        height:160px;
+
+    }
+
+    .polaroid{
+
+        width:140px;
+
+    }
+
+    .polaroid img{
+
+        height:140px;
+
+    }
+
+    #finalMessage h2{
+
+        font-size:2rem;
+
+    }
+
+    #finalMessage h3{
+
+        font-size:1.6rem;
+
+    }
+
+}
+.memoryText{
+
+    margin-top:12px;
+
+    text-align:center;
+
+    color:#ff4f8b;
+
+    font-weight:600;
+
+    font-size:15px;
+
+}
